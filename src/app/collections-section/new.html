@@ -1,0 +1,49 @@
+@if (!!firstCollection()) {
+<div
+  class="relative rounded-lg col-span-full tablet:col-span-3 desktop:col-span-6"
+>
+  <img
+    [src]="firstCollection()?.image_url"
+    [alt]="firstCollection()?.name"
+    class="rounded-lg object-cover w-full tablet:h-145"
+  />
+  <div class="absolute left-4 bottom-4 text-white">
+    <h6 class="text-sm font-normal">{{ firstCollection()?.name }}</h6>
+    <p class="text-lg font-medium">{{ firstCollection()?.description }}</p>
+  </div>
+</div>
+}
+<div
+  class="col-span-full tablet:col-span-3 desktop:col-span-6 flex flex-col gap-7 tablet:gap-3.5 tablet:justify-between tablet:max-h-145"
+>
+  @if (!!secondCollection()) {
+  <div class="relative rounded-lg w-full tablet:max-h-72.5 desktop:pb-4">
+    <div class="rounded-lg w-full tablet:h-72.5 relative overflow-clip pb-4">
+      <img
+        [src]="secondCollection()?.image_url"
+        [alt]="secondCollection()?.name"
+        class="w-full rounded-lg object-cover h-full tablet:max-h-72.5 tablet:pb-4"
+      />
+    </div>
+    <div class="absolute left-4 bottom-4 text-white">
+      <h6 class="text-sm font-normal">{{ secondCollection()?.name }}</h6>
+      <p class="text-lg font-medium">{{ secondCollection()?.description }}</p>
+    </div>
+  </div>
+  } @if (!!thirdCollection()) {
+  <div class="relative rounded-lg tablet:max-h-72.5 w-full pb-4">
+    <div class="rounded-lg w-full tablet:h-72.5 relative overflow-clip pb-4">
+      <img
+        [src]="thirdCollection()?.image_url"
+        [alt]="thirdCollection()?.name"
+        class="w-full rounded-lg object-cover h-full overflow-clip"
+      />
+    </div>
+
+    <div class="absolute left-4 bottom-4 text-white">
+      <h6 class="text-sm font-normal">{{ thirdCollection()?.name }}</h6>
+      <p class="text-lg font-medium">{{ thirdCollection()?.description }}</p>
+    </div>
+  </div>
+  }
+</div>

@@ -1,0 +1,23 @@
+<div class="col-span-full flex justify-between items-center">
+  <h2 class="text-3xl font-semibold text-text-primary">{{ title() }}</h2>
+  @if (collection() === "latest") {
+    <button class="px-4 py-2.5 shadow stroke-0.5 bg-bg-primary rounded-sm">
+      <span class="text-base font-medium text-text-primary px-0.5"
+        >View All</span
+      >
+    </button>
+  }
+</div>
+@if (products.hasValue()) {
+  @for (product of products.value().data; track product.product_id) {
+    <app-product-card
+      class="col-span-full tablet:col-span-3 group hover:cursor-pointer"
+      [productDetails]="product"
+      (click)="navigateToProductDetails(product.product_id)"
+      (onkeydown)="
+        this.handleProductCardKeyboardInput($event, product.product_id)
+      "
+      [colorSelection]="false"
+    />
+  }
+}

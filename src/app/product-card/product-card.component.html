@@ -1,0 +1,37 @@
+<img
+  [src]="this.image"
+  [alt]="this.productDetails().name"
+  class="max-h-75 w-full tablet:h-75 object-cover rounded-lg group"
+/>
+<div class="flex flex-col gap-3 py-4 group">
+  <div class="flex flex-col gap-0.5">
+    <h6 class="text-xs font-normal text-text-secondary">
+      {{ selectedColor }}
+    </h6>
+    <h4
+      class="text-lg font-medium text-text-primary group group-hover:text-text-brand"
+    >
+      {{ this.productDetails().name }}
+    </h4>
+  </div>
+  <div class="flex items-center gap-2 group">
+    <span class="text-lg font-normal text-text-tertiary"
+      >${{ this.currentPrice }}</span
+    >
+    @if (this.originalPrice) {
+      <span class="text-xs font-normal text-text-secondary line-through">
+        ${{ this.originalPrice }}
+      </span>
+    }
+  </div>
+
+  <div class="flex items-center gap-1 group">
+    @for (color of this.productDetails().colors; track $index) {
+      <app-color-swatch
+        variant="md"
+        [selectable]="colorSelection()"
+        [color]="color"
+      />
+    }
+  </div>
+</div>

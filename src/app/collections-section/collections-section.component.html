@@ -1,0 +1,60 @@
+<h2 class="col-span-full text-3xl font-semibold text-text-primary">
+  Our Collections
+</h2>
+<div class="col-span-full flex max-tablet:flex-col gap-7 w-full h-fit">
+  @if (!!firstCollection()) {
+    <div class="relative rounded-lg w-full h-145 overflow-clip">
+      <img
+        [src]="firstCollection()?.image_url"
+        [alt]="firstCollection()?.name"
+        class="desktop:absolute object-cover -top-28 rounded-lg w-full desktop:w-160 h-240"
+      />
+      <div class="absolute left-4 bottom-4 text-white z-1">
+        <h6 class="text-sm font-normal">{{ firstCollection()?.name }}</h6>
+        <p class="text-lg font-medium">{{ firstCollection()?.description }}</p>
+      </div>
+      <div class="gradientContainer"></div>
+    </div>
+  }
+  <div class="flex flex-col gap-7 h-145 w-full overflow-clip">
+    @if (!!secondCollection()) {
+      <div class="rightContainer">
+        <div class="rounded-lg relative overflow-clip">
+          <img
+            [src]="secondCollection()?.image_url"
+            [alt]="secondCollection()?.name"
+            class="w-full rounded-lg object-cover"
+          />
+        </div>
+        <div class="absolute left-4 bottom-4 tablet:bottom-7.5 text-white z-1">
+          <h6 class="text-sm font-normal">{{ secondCollection()?.name }}</h6>
+          <p class="text-lg font-medium">
+            {{ secondCollection()?.description }}
+          </p>
+        </div>
+
+        <div class="gradientContainer"></div>
+      </div>
+    }
+    @if (!!thirdCollection()) {
+      <div class="rightContainer">
+        <div class="rounded-lg w-full h-full relative overflow-clip">
+          <img
+            [src]="thirdCollection()?.image_url"
+            [alt]="thirdCollection()?.name"
+            class="absolute w-full rounded-lg object-cover h-full overflow-clip"
+          />
+        </div>
+
+        <div class="absolute left-4 bottom-4 tablet:bottom-7.5 text-white z-1">
+          <h6 class="text-sm font-normal">{{ thirdCollection()?.name }}</h6>
+          <p class="text-lg font-medium">
+            {{ thirdCollection()?.description }}
+          </p>
+        </div>
+
+        <div class="gradientContainer"></div>
+      </div>
+    }
+  </div>
+</div>

@@ -1,0 +1,11 @@
+@reference "../../styles.css";
+.gradientContainer {
+  @apply absolute w-full h-full bg-linear-180 from-black/33 to-black opacity-40 left-0 top-0 group-focus-visible:opacity-60 rounded-lg;
+}
+
+.rightContainer {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}

@@ -1,0 +1,102 @@
+<div class="flex flex-col col-span-full gap-6">
+  <h2 class="text-5xl font-semibold text-text-primary align-text-top">
+    Discover timeless elegance
+  </h2>
+  <p class="text-lg font-normal text-text-secondary align-text-top">
+    Step into a world where quality meets quintessential charm with our
+    collection. Every thread weaves a promise of unparalleled quality, ensuring
+    that each garment is not just a part of your wardrobe, but a piece of art.
+    Here's the essence of what makes our apparel the hallmark for those with an
+    eye for excellence and a heart for the environment.
+  </p>
+</div>
+<div class="gridContainer gap-8 col-span-full">
+  <div class="flex w-full border-b border-b-border-primary col-span-full gap-6">
+    @for (tab of tabs; track $index) {
+      <div
+        [class]="
+          tab.value === selectedTab()
+            ? 'border-b border-b-border-brand-solid text-text-brand'
+            : 'text-text-secondary'
+        "
+      >
+        <button
+          (click)="this.onTabClick(tab.value)"
+          type="button"
+          class="px-2 pb-3 h-9 gap-2"
+        >
+          {{ tab.label }}
+        </button>
+      </div>
+    }
+  </div>
+  <div class="flex gap-8 col-span-full">
+    <img [src]="specification().img.desktop" alt="Image of spec" />
+    <div class="flex flex-col gap-8">
+      <div>
+        <h3 class="text-2xl font-medium text-text-primary pb-2">
+          {{ specification().title }}
+        </h3>
+        <p class="text-base font-normal text-text-secondary">
+          {{ specification().description }}
+        </p>
+      </div>
+      <div class="flex gap-8">
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-full bg-bg-primary shadow flex items-center justify-center"
+          >
+            <img
+              [src]="specification().items[0].icon"
+              alt="{{ specification().items[0].label }}"
+            />
+          </div>
+          <span class="pl-4 text-base font-normal text-text-secondary">{{
+            specification().items[0].label
+          }}</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-full bg-bg-primary shadow flex items-center justify-center"
+          >
+            <img
+              [src]="specification().items[1].icon"
+              alt="{{ specification().items[1].label }}"
+            />
+          </div>
+          <span class="pl-4 text-base font-normal text-text-secondary">{{
+            specification().items[1].label
+          }}</span>
+        </div>
+      </div>
+      <div class="flex gap-8">
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-full bg-bg-primary shadow flex items-center justify-center"
+          >
+            <img
+              [src]="specification().items[2].icon"
+              alt="{{ specification().items[2].label }}"
+            />
+          </div>
+          <span class="pl-4 text-base font-normal text-text-secondary">{{
+            specification().items[2].label
+          }}</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <div
+            class="w-12 h-12 rounded-full bg-bg-primary shadow flex items-center justify-center"
+          >
+            <img
+              [src]="specification().items[3].icon"
+              alt="{{ specification().items[3].label }}"
+            />
+          </div>
+          <span class="pl-4 text-base font-normal text-text-secondary">{{
+            specification().items[3].label
+          }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

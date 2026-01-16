@@ -1,0 +1,14 @@
+<div [class]="this.containerClasses()">
+  <div
+    [attr.data-selected]="this.selected()"
+    [class]="this.circleClasses()"
+    [style]="this.swatchStyle()"
+  >
+    @if (this.selected()) {
+      <img src="icons/check.svg" alt="Check mark" />
+    }
+    @if (this.outOfStock()) {
+      <img src="icons/Line.svg" alt="Strike through Line" />
+    }
+  </div>
+</div>

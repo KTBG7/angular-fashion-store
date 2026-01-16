@@ -1,0 +1,47 @@
+<div
+  [attr.data-open]="showMenu()"
+  class="desktop:hidden transform transition duration-500 ease-in-out data-[open=true]:translate-x-0 data-[open=false]:translate-x-full fixed inset-0 z-10 w-full"
+>
+  <div class="w-full h-full absolute z-10 pr-4 md:pr-8">
+    <div
+      [attr.data-open]="showMenu()"
+      class="w-full flex h-full bg-bg-primary flex-col gap-6 items-center px-4 py-8 md:px-8"
+    >
+      <div class="flex justify-between items-center w-full">
+        <a appLink routerLink="/" class="col-span-8 desktop:col-span-2">
+          <img src="Logo.svg" alt="Stylenest Logo" width="105" height="32" />
+        </a>
+        <button
+          (click)="closeMenu()"
+          type="button"
+          aria-label="Close menu"
+          class="hover:cursor-pointer"
+        >
+          <img src="close.svg" alt="Cross icon" width="20" height="20" />
+        </button>
+      </div>
+      <ul class="flex flex-col gap-2 w-full">
+        <li>
+          <a appLink
+            class="menu-item"
+            routerLink="products"
+            aria-label="Shop all"
+            >Shop all
+            </a>
+        </li>
+        <li>
+          <a appLink
+            routerLink="products"
+            class="menu-item"
+            aria-label="Latest Arrivals"
+            >Latest arrivals</a
+          >
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div
+    [attr.data-open]="showMenu()"
+    class="desktop:hidden absolute bg-bg-primary-inverted opacity-75 w-full h-full"
+  ></div>
+</div>

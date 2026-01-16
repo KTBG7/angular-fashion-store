@@ -1,0 +1,205 @@
+@if (productApiResponse.hasValue() && !!productDetails()) {
+  <div class="col-span-full desktop:col-span-6 flex flex-col gap-6 w-full">
+    @if (selectedImage()) {
+      <img
+        [src]="selectedImage()?.image_url"
+        [alt]="productDetails()?.name"
+        class="h-100 tablet:h-200 w-full desktop:w-148 object-cover rounded-lg"
+      />
+    }
+    @if (imagesForColor() && imagesForColor()!.length > 1) {
+      <ul
+        class="flex list-none gap-4 h-30 tablet:h-47.5 w-full desktop:w-148 overflow-auto"
+      >
+        @for (image of imagesForColor(); track image) {
+          <li
+            class="flex shrink-0 w-20 tablet:w-47 desktop:w-40 h-full rounded-lg"
+          >
+            <button
+              class="hover:cursor-pointer w-full h-full rounded-lg"
+              (click)="switchImage(image)"
+            >
+              <img
+                [attr.data-selected]="
+                  selectedImage()?.image_url === image.image_url
+                "
+                [src]="image.image_url"
+                [alt]="productDetails()?.name"
+                class="object-cover w-full h-full rounded-lg data-[selected=true]:border-3 data-[selected=true]:border-border-brand-solid"
+              />
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </div>
+  <div class="col-span-full desktop:col-span-6 flex flex-col gap-8 py-4">
+    <div class="flex flex-col gap-5">
+      <h2 class="text-3xl font-semibold text-text-primary">
+        {{ productDetails()?.name }}
+      </h2>
+      <div class="flex flex-col gap-3">
+        <div class="flex items-center gap-2">
+          <span class="text-3xl font-medium text-text-secondary align-text-top"
+            >${{ currentPrice() }}</span
+          >
+          @if (originalPrice() && originalPrice()?.length) {
+            <span
+              class="text-lg font-medium align-text-top text-text-disabled line-through"
+            >
+              ${{ originalPrice() }}
+            </span>
+          }
+        </div>
+        @if (
+          inventoryItem() &&
+          (inventoryItem()?.discount_percentage || inventoryItem()?.discount)
+        ) {
+          <div
+            class="w-fit rounded-full flex items-center justify-center px-2.5 py-1 bg-bg-warning-subtle inset-ring-1 inset-ring-border-warning-subtle"
+          >
+            <span class="text-sm font-normal text-text-warning"
+              >{{
+                inventoryItem()?.discount_percentage ??
+                  inventoryItem()?.discount
+              }}% OFF
+            </span>
+          </div>
+        }
+        <div class="flex gap-2 items-center">
+          <span class="text-xl font-normal text-text-primary">{{
+            productDetails()?.rating
+          }}</span>
+          <div class="flex gap-1 items-center">
+            @for (item of rating(); track item) {
+              @if (item === flooredRating()) {
+                @if (productDetails()!.rating % item) {
+                  <img src="HalfStar.svg" alt="Half Star Icon" />
+                } @else {
+                  <img src="FullStar.svg" alt="Full Star Icon" />
+                }
+              } @else {
+                <img src="FullStar.svg" alt="Full Star Icon" />
+              }
+            }
+          </div>
+          <a
+            [routerLink]="reviewPageRoute()"
+            class="text-sm font-medium text-text-brand hover:underline"
+          >
+            See all {{ productDetails()?.reviews }} reviews
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="w-full text-base font-normal text-text-secondary">
+      {{ productDetails()?.description }}
+    </p>
+    <div class="flex flex-col gap-4">
+      <span class="text-sm font-normal text-text-tertiary"
+        >Available Colors</span
+      >
+      <div class="flex items-center gap-4">
+        @for (color of productDetails()?.colors; track $index) {
+          <app-color-swatch
+            [selected]="this.selectedColor() === color"
+            [selectable]="true"
+            (click)="switchColor(color)"
+            [color]="color"
+            variant="lg"
+          />
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <span class="text-sm font-normal text-text-tertiary"
+        >Available Sizes</span
+      >
+      <div class="flex gap-4 flex-wrap w-full">
+        @for (size of productDetails()?.sizes; track $index) {
+          <button
+            [attr.data-selected]="selectedSize() === size"
+            (click)="switchSize(size.toString())"
+            class="flex items-center justify-center px-5 py-3 gap-1.5 w-16 h-fit rounded-sm bg-bg-primary inset-ring inset-ring-border-primary data-[selected=true]:inset-ring-border-brand-solid"
+            type="button"
+          >
+            <span class="text-base font-medium text-text-primary px-0.5">{{
+              size.toString().toUpperCase()
+            }}</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4">
+      <span class="text-sm font-normal text-text-tertiary">Quantity</span>
+      <div
+        class="flex items-center gap-3 py-0.5 px-0.5 bg-bg-tertiary border border-border-primary w-fit rounded-md"
+      >
+        <button
+          class="flex items-center justify-center gap-2"
+          (click)="decrementQuantity()"
+          (keydown)="handleQuantityButtonKeyDown($event, 'decrement')"
+        >
+          <img src="subtract.svg" alt="Plus Icon" />
+        </button>
+        <div class="flex items-center justify-center w-12.25 py-1.5 px-3 gap-8">
+          <span class="text-text-secondary text-sm font-medium">{{
+            quantity()
+          }}</span>
+        </div>
+        <button
+          class="flex items-center justify-center gap-2"
+          (click)="incrementQuantity()"
+          (keydown)="handleQuantityButtonKeyDown($event, 'increment')"
+        >
+          <img src="add.svg" alt="Plus Icon" />
+        </button>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="flex bg-bg-brand-primary hover:bg-bg-brand-primary-emphasize rounded-sm shadow items-center justify-center w-full gap-2.5 py-4 px-6"
+    >
+      <span class="text-text-primary-invert text-lg font-medium px-0.5"
+        >Add to Cart</span
+      >
+    </button>
+    <div class="flex flex-col pt-2 gap-8">
+      @if (info()) {
+        @for (feature of info(); track feature.title) {
+          <div
+            class="flex justify-between items-center not-first:pt-6 not-first:border-t not-first:border-t-border-primary"
+          >
+            <h4 class="text-lg font-medium text-text-primary">
+              {{ feature.title }}
+            </h4>
+            <button type="button">
+              <img
+                src="indeterminate-circle.svg"
+                alt="Indeterminate circle icon"
+              />
+            </button>
+          </div>
+          <ul class="text-base font-normal text-text-secondary">
+            @for (description of feature.description; track $index) {
+              <li>{{ description }}</li>
+            }
+          </ul>
+        }
+      }
+    </div>
+  </div>
+
+  <app-product-specification
+    class="col-span-full gridContainer gap-16 desktop:px-4"
+  />
+  @if (this.productDetails()?.collection?.collection_id !== undefined) {
+    <app-product-section
+      title="In this collection"
+      [collection]="this.productDetails()!.collection!.collection_id"
+    />
+  }
+}

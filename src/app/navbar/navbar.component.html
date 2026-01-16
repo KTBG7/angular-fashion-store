@@ -1,0 +1,40 @@
+<nav
+  class="gridContainer w-full tablet:px-4 desktop:px-0 py-4.5 desktop:py-3 items-center mx-auto"
+>
+  <a appLink
+    routerLink="/"
+    class="col-span-2 tablet:col-span-5 desktop:col-span-2"
+    ><img src="Logo.svg" width="105" height="32"
+  /></a>
+  <ul class="hidden desktop:flex desktop:col-span-8 desktop:gap-8">
+    <li>
+      <a appLink routerLink="products"
+        ><span class="px-0.5 text-text-secondary text-base font-medium"
+          >Shop all</span
+        ></a
+      >
+    </li>
+    <li>
+      <a appLink routerLink="products"
+        ><span class="px-0.5 text-text-secondary text-base font-medium"
+          >Latest arrivals</span
+        ></a
+      >
+    </li>
+  </ul>
+  <div
+    class="flex items-center justify-end max-desktop:gap-4 col-span-2 tablet:col-span-1 desktop:col-span-2"
+  >
+    <a appLink routerLink="cart">
+      <img src="shoppingbag.svg" alt="Shopping bag" />
+    </a>
+    <button
+      class="desktop:hidden w-5 h-5 cursor-pointer"
+      type="button"
+      (click)="toggleMenu()"
+    >
+      <img src="hamburger.svg" alt="Hamburger menu icon" />
+    </button>
+    <app-menu class="absolute" [(showMenu)]="showMenu" />
+  </div>
+</nav>

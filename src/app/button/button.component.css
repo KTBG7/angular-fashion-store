@@ -1,0 +1,34 @@
+@reference "../../styles.css";
+
+/* Base button styles */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* Small variant */
+:host(.button-sm) {
+  @apply gap-1 px-3 py-1.5 text-sm rounded-md;
+}
+
+/* Medium variant (default) */
+:host(.button-md) {
+  @apply gap-2 px-4 py-2 text-base rounded-lg;
+}
+
+/* Large variant */
+:host(.button-lg) {
+  @apply gap-3 px-6 py-3 text-lg rounded-xl;
+}
+
+/* Extra large variant */
+:host(.button-xl) {
+  @apply gap-4 px-8 py-4 text-xl rounded-2xl;
+}
+
+/* 2XL variant */
+:host(.button-2xl) {
+  @apply gap-5 px-10 py-5 text-2xl rounded-3xl;
+}
